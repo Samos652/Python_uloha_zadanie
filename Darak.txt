@@ -1,0 +1,43 @@
+import tkinter as tk
+
+# --- Pôvodný kód, ktorý zadáva mestá cez konzolu ---
+mesta = [] #pole pre mesta 
+a = 1
+
+print("Zadaj mesta:")
+
+for i in range(14):  #cyklus for pre zadavanie miest
+    mesto = input(f"{a}. Zadaj mesto: ")
+    mesto = mesto.title()      # prvé písmeno veľké
+    mesta.append(mesto) #append prida do pola dane mesto ktore si zadla
+    a += 1
+
+# Obrátenie poradia (ako si mal v pôvodnom reversed)
+mesta = list(reversed(mesta))   #reversed funkcia od zadu 
+
+# --- Výpis do konzoly ---
+for i, mesto in enumerate(mesta, start=1):
+    print(i, mesto)
+
+# --- GUI ---
+root = tk.Tk()
+root.title("Mesta GUI")
+
+# ListBox pre zobrazenie miest
+listbox = tk.Listbox(root, width=30)
+listbox.pack(padx=10, pady=10)
+
+# Naplníme ListBox tými istými mestami
+for i, mesto in enumerate(mesta, start=1):
+    listbox.insert(tk.END, f"{i}. {mesto}")
+
+# Funkcia tlačidla "Upraviť" (momentálne len vypíše vybrané položky do konzoly)
+def upravit():
+    vybrane = [listbox.get(idx) for idx in listbox.curselection()]
+    print("Vybrané na úpravu:", vybrane)
+
+# Tlačidlo "Upraviť"
+tlacitko = tk.Button(root, text="Upraviť", command=upravit)
+tlacitko.pack(pady=5)
+
+root.mainloop()
